@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Códigos de Emergencia</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(reg => console.log('Service Worker registrado:', reg))
+        .catch(err => console.error('Error registrando Service Worker:', err));
+    }
+  </script>
+</head>
+<body>
+  <div class="container">
+    <img src="icon.png" alt="Logo" class="logo"/>
+    <h1>Código De Emergencia App</h1>
+    <div class="circles">
+      <div class="button-group"><button class="circle rojo" onclick="sendCode('Rojo')">Rojo</button><span class="info" onclick="showInfo('rojo')">ℹ️</span></div>
+      <div class="button-group"><button class="circle violeta" onclick="sendCode('Violeta')">Violeta</button><span class="info" onclick="showInfo('violeta')">ℹ️</span></div>
+      <div class="button-group"><button class="circle azul" onclick="sendCode('Azul')">Azul</button><span class="info" onclick="showInfo('azul')">ℹ️</span></div>
+      <div class="button-group"><button class="circle amarillo" onclick="sendCode('Amarillo')">Amarillo</button><span class="info" onclick="showInfo('amarillo')">ℹ️</span></div>
+      <div class="button-group"><button class="circle verde" onclick="sendCode('Verde')">Verde</button><span class="info" onclick="showInfo('verde')">ℹ️</span></div>
+      <div class="button-group"><button class="circle naranja" onclick="sendCode('Naranja')">Naranja</button><span class="info" onclick="showInfo('naranja')">ℹ️</span></div>
+    </div>
+    <div class="settings">
+      <h2>Configuración</h2>
+      <label>Tu salón u oficina:</label>
+      <input type="text" id="classroomInput" placeholder="Ej. Salón 301" />
+      <label>Número de teléfono (solo uno):</label>
+      <input type="text" id="phonesInput" placeholder="Ej. 17871234567" />
+      <button onclick="saveSettings()">Guardar configuración</button>
+    </div>
+  </div>
+
+  <div id="infoModal" class="modal hidden">
+    <div class="modal-content">
+      <span class="close" onclick="closeInfo()">&times;</span>
+      <p id="infoText"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
